@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MelonSquish – Der Squishy-Spielplatz</title>
+<meta name="description" content="MelonSquish: Cracking Squishys zum Drücken, Knacken und Liebhaben. Ein bunter Spielplatz für Kinder von 5 bis 12.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css?v=44">
+</head>
+<body>
+
+<header class="top">
+  <a class="logo" href="#/" aria-label="MelonSquish Startseite">
+    <span class="logo-sq" id="logoSq"></span>
+    <span class="logo-word"><b>Melon</b>Squish</span>
+  </a>
+  <nav class="nav" aria-label="Hauptmenü">
+    <a href="#spielplatz">Spielplatz</a>
+    <a href="#shop">Squishys</a>
+    <a href="#crack">So crackt's</a>
+    <a href="#spiel">Spiele</a>
+    <a href="#box">Überraschung</a>
+    <a href="#eltern">Eltern</a>
+  </nav>
+  <div class="top-btns">
+    <button class="round-btn" id="soundBtn" aria-label="Ton an oder aus" aria-pressed="true">🔊</button>
+    <button class="round-btn cart-btn" id="cartBtn" aria-label="Korb öffnen">🛒<span class="cart-count" id="cartCount">0</span></button>
+  </div>
+</header>
+
+<main id="home">
+
+  <!-- Spielplatz -->
+  <section class="hero" id="spielplatz">
+    <div class="hero-text">
+      <h1>Willkommen in der <span>Squishy-Welt!</span></h1>
+      <p>Klick ins Spiel und lauf los! Sammle Sterne, finde Schatztruhen und reise durch 10 Welten.</p>
+    </div>
+    <div class="scene" id="scene"><div class="world" id="world">
+      <div class="beams" aria-hidden="true"></div>
+      <button class="sun" id="sun" aria-label="Sonne kitzeln"><i></i>
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="34" cy="44" r="6" fill="#2b1b52"/><circle cx="66" cy="44" r="6" fill="#2b1b52"/><circle cx="36" cy="42" r="2" fill="#fff"/><circle cx="68" cy="42" r="2" fill="#fff"/><ellipse cx="24" cy="58" rx="8" ry="5" fill="#ff8a5c" opacity=".7"/><ellipse cx="76" cy="58" rx="8" ry="5" fill="#ff8a5c" opacity=".7"/><path d="M36 60Q50 76 64 60" fill="none" stroke="#2b1b52" stroke-width="4.5" stroke-linecap="round"/></svg>
+      </button>
+      <div class="cloud c1" aria-hidden="true"></div>
+      <div class="cloud c2" aria-hidden="true"></div>
+      <div class="cloud c3" aria-hidden="true"></div>
+      <div class="rainbow" aria-hidden="true"></div>
+      <div class="tree" style="left:22%" aria-hidden="true"></div>
+      <div class="tree t2" style="left:39%" aria-hidden="true"></div>
+      <div class="tree" style="left:70%" aria-hidden="true"></div>
+      <span class="fly f1" aria-hidden="true"><b>🦋</b></span><span class="fly f2" aria-hidden="true"><b>🦋</b></span><span class="fly f3" aria-hidden="true"><b>🐝</b></span>
+      <svg class="hills" viewBox="0 0 1200 200" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 200 V120 C150 40 300 40 450 110 C600 20 760 30 900 100 C1010 50 1120 60 1200 110 V200Z" fill="#8be28a"/>
+        <path d="M0 200 V150 C200 90 380 100 560 150 C760 90 980 90 1200 150 V200Z" fill="#6ed672"/>
+      </svg>
+      <div class="ground" aria-hidden="true">
+        <span class="deco" style="left:6%;bottom:118px">🌼</span>
+        <span class="deco" style="left:31%;bottom:140px">🌷</span>
+        <span class="deco" style="left:55%;bottom:132px">🌼</span>
+        <span class="deco" style="left:88%;bottom:126px">🍄</span>
+        <span class="deco" style="left:18%;bottom:24px">🌸</span>
+        <span class="deco" style="left:80%;bottom:18px">🌼</span>
+      </div>
+      <div class="tramp" id="tramp" aria-hidden="true"><i></i></div>
+      <div class="ball" id="ball" aria-hidden="true"></div>
+      <div class="sunlight" aria-hidden="true"></div>
+    </div></div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="marquee-in" id="marquee"></div></div>
+
+  <!-- Shop -->
+  <section class="sec sec-shop" id="shop">
+    <h2>Alle Squishys</h2>
+    <p class="lead">Such dir deinen Liebling aus. Fahr mit der Maus drüber oder tippe ihn an!</p>
+    <div class="chips" id="chips" role="group" aria-label="Squishys filtern"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <!-- So crackt's -->
+  <section class="sec sec-crack" id="crack">
+    <h2>So crackt's!</h2>
+    <p class="lead">Cracking Squishys haben eine Knack-Haut. Drückst du sie, entstehen bunte Risse.</p>
+    <div class="steps" id="steps"></div>
+  </section>
+
+  <!-- Spiel -->
+  <section class="sec sec-game" id="spiel">
+    <h2>Die Spielhalle</h2>
+    <p class="lead">Vier Spiele zum Austoben. In welchem holst du den Rekord?</p>
+    <div class="tabs" id="tabs" role="tablist">
+      <button class="tab" role="tab" data-g="crack" aria-selected="true">💥 Crack-Spiel</button>
+      <button class="tab" role="tab" data-g="memo" aria-selected="false">🃏 Memory</button>
+      <button class="tab" role="tab" data-g="fang" aria-selected="false">👆 Fang mich!</button>
+      <button class="tab" role="tab" data-g="lauf" aria-selected="false">🏃 Hüpf-Lauf</button>
+    </div>
+    <div class="gpanel" id="g-crack">
+      <div class="game">
+        <div class="game-side">
+          <div class="game-num"><span id="gameTime">10</span><small>Sekunden</small></div>
+          <div class="game-num"><span id="gameScore">0</span><small>Knacks</small></div>
+          <div class="game-num best"><span id="gameBest">0</span><small>Rekord</small></div>
+        </div>
+        <button class="game-sq" id="gameSq" aria-label="Squishy drücken"></button>
+        <div class="game-ctl">
+          <p class="game-msg" id="gameMsg">Wie oft schaffst du es in 10 Sekunden? Drück auf Start!</p>
+          <button class="btn btn-yellow" id="gameStart">Start!</button>
+        </div>
+      </div>
+    </div>
+    <div class="gpanel" id="g-memo" hidden>
+      <p class="game-msg" id="memoMsg"></p>
+      <div class="memo" id="memo"></div>
+      <button class="btn btn-yellow" id="memoNew">Neu mischen</button>
+    </div>
+    <div class="gpanel" id="g-fang" hidden>
+      <div class="gbar">
+        <div class="game-num"><span id="fangTime">20</span><small>Sekunden</small></div>
+        <div class="game-num"><span id="fangScore">0</span><small>Gefangen</small></div>
+        <div class="game-num best"><span id="fangBest">0</span><small>Rekord</small></div>
+      </div>
+      <p class="game-msg" id="fangMsg">Die Squishys gucken aus ihren Verstecken. Erwischst du sie?</p>
+      <div class="holes" id="holes"></div>
+      <button class="btn btn-yellow" id="fangStart">Start!</button>
+    </div>
+    <div class="gpanel" id="g-lauf" hidden>
+      <div class="run" id="run" tabindex="0" role="button" aria-label="Hüpfen">
+        <p class="run-msg" id="runMsg"></p>
+        <div class="run-p" id="runP"></div>
+      </div>
+      <p class="game-msg">Hüpf über Kaktus, Pilz und Stein. Es wird immer schneller!</p>
+    </div>
+  </section>
+
+  <!-- Überraschungsbox -->
+  <section class="sec sec-box" id="box">
+    <h2>Die Überraschungs-Box</h2>
+    <p class="lead">Welches Squishy versteckt sich heute in der Box? Schüttel sie!</p>
+    <div class="box-wrap">
+      <button class="gift" id="gift" aria-label="Box schütteln">
+        <span class="gift-lid"></span><span class="gift-body"></span><span class="gift-q">?</span>
+      </button>
+      <div class="box-out" id="boxOut" hidden></div>
+    </div>
+    <button class="btn btn-pink" id="giftBtn">Box schütteln!</button>
+  </section>
+
+  <!-- Eltern -->
+  <section class="sec sec-parents" id="eltern">
+    <h2>Für Eltern</h2>
+    <p class="lead">Das Wichtigste kurz und klar.</p>
+    <div class="pcards">
+      <article class="pcard"><div class="pico">🧒</div><h3>Für Kinder ab 5</h3><p>Squishys sind Spielzeug zum Drücken und kein Essen. Bitte nicht in den Mund nehmen und von Kindern unter 3 Jahren fernhalten.</p></article>
+      <article class="pcard"><div class="pico">🔒</div><h3>Kaufen nur mit Erwachsenen</h3><p>Vor der Kasse fragen wir nach einem Erwachsenen. Kinder können stöbern und spielen, bezahlt wird nur gemeinsam.</p></article>
+      <article class="pcard"><div class="pico">🫧</div><h3>Pflege</h3><p>Mit einem feuchten Tuch abwischen und trocknen lassen. Nicht in die pralle Sonne oder auf die Heizung legen.</p></article>
+    </div>
+  </section>
+</main>
+
+<!-- Kaufseite -->
+<main id="product" hidden></main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div class="foot-brand">
+      <div class="logo"><span class="logo-sq" id="footSq"></span><span class="logo-word"><b>Melon</b>Squish</span></div>
+      <p>Der bunteste Squishy-Spielplatz im Internet. Drücken, knacken, liebhaben.</p>
+    </div>
+    <div>
+      <h4>Entdecken</h4>
+      <a href="#spielplatz">Spielplatz</a>
+      <a href="#shop">Alle Squishys</a>
+      <a href="#spiel">Spielhalle</a>
+      <a href="#box">Überraschungs-Box</a>
+    </div>
+    <div>
+      <h4>Hilfe</h4>
+      <a href="#eltern">Für Eltern</a>
+      <a href="#" data-info="Versand">Versand</a>
+      <a href="#" data-info="Rückgabe">Rückgabe</a>
+      <a href="#" data-info="Kontakt">Kontakt</a>
+    </div>
+    <div>
+      <h4>Rechtliches</h4>
+      <a href="#" data-info="Impressum">Impressum</a>
+      <a href="#" data-info="Datenschutz">Datenschutz</a>
+      <a href="#" data-info="AGB">AGB</a>
+      <a href="#" data-info="Widerruf">Widerruf</a>
+    </div>
+  </div>
+  <p class="foot-copy">© <span id="year"></span> MelonSquish · Mit ganz viel Quietsch gemacht</p>
+</footer>
+
+<!-- Korb -->
+<div class="veil" id="veil" hidden></div>
+<aside class="cart" id="cart" aria-label="Dein Korb" hidden>
+  <div class="cart-head"><h3>Dein Korb</h3><button class="round-btn" id="cartClose" aria-label="Korb schließen">✕</button></div>
+  <div class="cart-list" id="cartList"></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Zusammen</span><b id="cartTotal">0,00 €</b></div>
+    <button class="btn btn-green" id="checkout">Zur Kasse</button>
+  </div>
+</aside>
+
+<dialog class="dlg" id="dlg"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script src="app.js?v=44"></script>
+<script src="play3d.js?v=44"></script>
+</body>
+</html>
