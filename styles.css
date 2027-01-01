@@ -818,3 +818,8 @@ body.gm .world.is3d{min-height:0;height:100vh;height:100dvh}
 .world.is3d>.g-tj.on{display:flex}
 .g-tj>i{display:block;width:120px;height:10px;border-radius:5px;background:rgba(255,255,255,.25);overflow:hidden}
 .g-tj>i>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#63dd7c,#ffd23f,#ff5fa8);transition:width .2s}
+.world.is3d>.g-land{position:absolute;left:50%;top:78px;transform:translateX(-50%);z-index:6;display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;max-width:min(720px,60vw);padding:6px 12px;border-radius:18px;background:rgba(29,26,38,.82);color:#fff;font-weight:800;font-size:.85rem}
+.world.is3d>.g-land.on{display:flex}
+.g-land button{font:inherit;border:2px solid #1d1a26;border-radius:999px;padding:3px 10px;background:#fff;color:#1d1a26;cursor:pointer}
+.g-land button.on{background:#ffd23f}
+.k-land button[disabled]{opacity:.45;cursor:not-allowed}
